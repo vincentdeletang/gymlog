@@ -1,6 +1,6 @@
 <script setup>
 import { ref, computed, watch, onUnmounted } from 'vue'
-import { nextTarget, expectedReps, progressionMode, parseRepsTarget, MODE_WEIGHT, MODE_REPS, REPS_CEILING } from '@/lib/progression'
+import { nextTarget, expectedReps, lastSetRir, progressionMode, parseRepsTarget, MODE_WEIGHT, MODE_REPS, REPS_CEILING } from '@/lib/progression'
 import { useProgramStore } from '@/stores/useProgramStore'
 import { decomposeWeight, formatDecomposition } from '@/lib/plateCalc'
 import ExerciseNotes from '@/components/shared/ExerciseNotes.vue'
@@ -19,6 +19,7 @@ const emit = defineEmits(['close', 'save', 'delete'])
 const weightKg = ref('')
 const repsDone = ref('')
 const rir = ref(2)
+const isLastSet = computed(() => !!props.exercise?.sets_target && props.setNumber === props.exercise.sets_target)
 
 const RIR_OPTIONS = [
   { value: 0, label: '0', sub: 'À bloc',   color: '#ef4444' },
@@ -37,7 +38,10 @@ watch([() => props.existingLog, () => props.sessionPrevSet, () => props.previous
   } else if (prev) {
     weightKg.value = prev.weight_kg ?? ''
     repsDone.value = prev.reps_done ?? ''
-    rir.value = prev.rir ?? 2
+    // Dernière série : la réserve visée par reps_target (« dernière à l'échec » → 0, « dernière à 1 » → 1),
+    // sinon celle de la série d'avant. Sans ça, le 2 recopié effaçait la consigne (logs du 03/12/2026).
+    const lastRir = isLastSet.value ? lastSetRir(props.exercise) : null
+    rir.value = lastRir ?? prev.rir ?? 2
   } else if (last) {
     // Série 1 d'une nouvelle séance : charge ET reps pré-remplies avec ce que l'app
     // attend (cf. expectedReps). Les −/+ servent à corriger sans ouvrir le clavier.

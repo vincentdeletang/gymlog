@@ -2198,3 +2198,15 @@ Fichier complet : `supabase/migrations/088_sauna_4_jours_tapis_40.sql`.
 > Une ligne « Sauna (2 × 15 min) » en section cooldown sur les jours 2 à 5, pour que le compteur de la semaine (appli et tableau de bord FDR) ait de quoi compter. Le nom exact sert de clé.
 
 Fichier complet : `supabase/migrations/089_sauna_a_cocher.sql`.
+
+## 92. Migration 090 — Bras : la dernière série à l'échec, à 30 kg sur l'EZ ce sont les reps qui montent
+
+> Logs du 03/12 : overhead EZ et barre au front bloqués à 30 kg depuis mi-novembre, toutes les séries identiques à 2 en réserve. La cause est logistique : à 30 kg (10 + 5 par côté), la barre EZ passe pile entre les supports du rack, un disque de plus et elle ne se pose plus. Au plafond du rack, la double progression continue par les reps (overhead 10-20, barre au front 10-15). Dernière série des curls et de l'overhead à l'échec propre, la barre au front reste à 1. L'app pré-remplit désormais la réserve de la dernière série depuis `reps_target` (« dernière à l'échec » → 0, « dernière à 1 » → 1, `lastSetRir` dans `src/lib/progression.js`). Notes du SLDL remises au vendredi.
+
+Fichier complet : `supabase/migrations/090_bras_derniere_serie_echec.sql`.
+
+## 93. Migration 091 — Rotation des curls : supination lundi, hammer mercredi, reverse vendredi
+
+> Une prise par jour pour faire grossir tout le bras (brachial et avant-bras compris). Le curl assis du mercredi devient un curl hammer assis (ses logs servent de départ). Le curl debout du vendredi sort (logs dans `supabase/backups/curl_halt_re_debout_supination_set_logs.json`), un reverse curl haltère entre sans historique, départ léger, dernière série à 1, règle de sortie si l'avant-bras parle deux vendredis.
+
+Fichier complet : `supabase/migrations/091_rotation_curls.sql`.

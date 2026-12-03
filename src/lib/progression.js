@@ -15,6 +15,14 @@ export function parseRepsTarget(target) {
   return null
 }
 
+// Réserve visée sur la dernière série, lue dans reps_target après le « / » :
+//   « …, dernière à l'échec » → 0 · « …, dernière à 1 » → 1 · rien → null (pas de consigne)
+export function lastSetRir(exercise) {
+  const m = exercise?.reps_target?.match(/dernière à (l'échec|\d)/i)
+  if (!m) return null
+  return /échec/i.test(m[1]) ? 0 : parseInt(m[1])
+}
+
 export function progressionMode(exercise) {
   return exercise?.progression_mode === MODE_REPS ? MODE_REPS : MODE_WEIGHT
 }
