@@ -166,7 +166,7 @@ const TYPE_ICON  = { strength: '💪', cardio: '🏃', rest: '😴' }
           <span class="stat-val" :class="{ 'stat-full': weekProgress.zone2.done >= weekProgress.zone2.target }">
             {{ weekProgress.zone2.done }}<span class="stat-target">/{{ weekProgress.zone2.target }}</span>
           </span>
-          <span class="stat-lbl">min zone 2</span>
+          <span class="stat-lbl">min cardio</span>
         </div>
       </div>
 

@@ -2210,3 +2210,9 @@ Fichier complet : `supabase/migrations/090_bras_derniere_serie_echec.sql`.
 > Une prise par jour pour faire grossir tout le bras (brachial et avant-bras compris). Le curl assis du mercredi devient un curl hammer assis (ses logs servent de départ). Le curl debout du vendredi sort (logs dans `supabase/backups/curl_halt_re_debout_supination_set_logs.json`), un reverse curl haltère entre sans historique, départ léger, dernière série à 1, règle de sortie si l'avant-bras parle deux vendredis.
 
 Fichier complet : `supabase/migrations/091_rotation_curls.sql`.
+
+## 94. Migration 092 — Mardi en intervalles 4 × 4 sur le tapis, zone 2 du lundi et du vendredi à 30 min
+
+> Une séance plus dure par semaine : le mardi, les 40 min de tapis deviennent 10 min d'échauffement, 4 intervalles de 4 min en marche rapide (3 min tranquilles entre deux) et 5 min de retour au calme. Bloc cardio neuf (l'ancien log du mardi rejoint le bloc du jeudi). Zone 2 du lundi et du vendredi : 20 → 30 min. Le compteur de la semaine additionne tous les blocs cardio : son libellé passe de « min zone 2 » à « min cardio » (160 par semaine, dont 120 de zone 2).
+
+Fichier complet : `supabase/migrations/092_mardi_intervalles_zone2_30.sql`.
