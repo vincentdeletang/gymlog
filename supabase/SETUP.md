@@ -2216,3 +2216,9 @@ Fichier complet : `supabase/migrations/091_rotation_curls.sql`.
 > Une séance plus dure par semaine : le mardi, les 40 min de tapis deviennent 10 min d'échauffement, 4 intervalles de 4 min en marche rapide (3 min tranquilles entre deux) et 5 min de retour au calme. Bloc cardio neuf (l'ancien log du mardi rejoint le bloc du jeudi). Zone 2 du lundi et du vendredi : 20 → 30 min. Le compteur de la semaine additionne tous les blocs cardio : son libellé passe de « min zone 2 » à « min cardio » (160 par semaine, dont 120 de zone 2).
 
 Fichier complet : `supabase/migrations/092_mardi_intervalles_zone2_30.sql`.
+
+## 95. Migration 093 — La note du 4 × 4 en simple
+
+> Même séance, mêmes chiffres. La note du bloc « Intervalles 4 × 4 (dur) » dit d'abord la forme en une phrase (10 min tranquille, 4 fois « 4 min vite, 3 min lent », 5 min lent), puis les minutes où on change la vitesse, au lieu des plages à déduire.
+
+Fichier complet : `supabase/migrations/093_note_4x4_simple.sql`.
