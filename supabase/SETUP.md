@@ -2222,3 +2222,9 @@ Fichier complet : `supabase/migrations/092_mardi_intervalles_zone2_30.sql`.
 > Même séance, mêmes chiffres. La note du bloc « Intervalles 4 × 4 (dur) » dit d'abord la forme en une phrase (10 min tranquille, 4 fois « 4 min vite, 3 min lent », 5 min lent), puis les minutes où on change la vitesse, au lieu des plages à déduire.
 
 Fichier complet : `supabase/migrations/093_note_4x4_simple.sql`.
+
+## 96. Migration 094 — La note du 4 × 4 : quoi faire quand les mollets fatiguent
+
+> Même séance, mêmes chiffres. Après la première séance (3 tours à 7,5 km/h, le 4e marché à 6), la note ajoute une phrase : mollets qui durcissent, on baisse de 0,5 et on fait quand même le tour. La consigne « tu ralentis » ne vaut plus que pour le tendon ou le talon.
+
+Fichier complet : `supabase/migrations/094_note_4x4_mollets.sql`.
